@@ -1,9 +1,13 @@
 import "./styles.css";
 
-export default function ButtonInverse() {
+type PropsText = {
+  text: string;
+};
+
+export default function ButtonInverse({ text }: PropsText) {
   return (
     <>
-      <div className="dsc-btn dsc-btn-white">Início</div>
+      <div className="dsc-btn dsc-btn-white">{text}</div>
     </>
   );
 }
