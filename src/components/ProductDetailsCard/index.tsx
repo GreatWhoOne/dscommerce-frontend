@@ -1,4 +1,3 @@
-import computerImage from "../../assets/computer.png";
 import "./styles.css";
 import ProductCategory from "./../ProductCategory/index";
 import type { ProductDTO } from "../../models/product";
