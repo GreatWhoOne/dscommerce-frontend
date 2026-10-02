@@ -29,3 +29,29 @@ export function addProduct(product: ProductDTO) {
 export function clearCart() {
   cartRepository.clear();
 }
+
+export function increaseItem(productId: number) {
+  const cart = cartRepository.get();
+  const item = cart.items.find((item) => item.productId === productId);
+  if (item) {
+    item.quantity++;
+    cartRepository.save(cart);
+  }
+}
+
+export function decreaseItem(productId: number) {
+  const cart = cartRepository.get();
+  const item = cart.items.find((item) => item.productId === productId);
+
+  if (item === undefined) {
+    return;
+  }
+
+  if (item.quantity > 1) {
+    item.quantity--;
+  } else {
+    cart.items = cart.items.filter((item) => item.productId !== productId);
+  }
+
+  cartRepository.save(cart);
+}
